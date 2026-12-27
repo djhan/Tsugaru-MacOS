@@ -4,6 +4,11 @@
   <img src="./tsugaru_icon.png" width="256" height="256">
 </p>
 
+<p align="center">
+  <img src="./img/1-jbharold.png" width="49%" alt="Murder Club DX">
+  <img src="./img/2-powerdolls.png" width="49%" alt="Power Dolls">
+</p>
+
 # 진정한 언어로 씌어진 해설
 
 **Tsugaru for macOS** 는 맥용 FM TOWNS / Marty 에뮬레이터입니다. 이 앱은 CaptainYS의 [TOWNSEMU (Tsugaru)](https://github.com/captainys/TOWNSEMU)에서 포크되었으며, macOS 네이티브 지원을 위해 수정된 부분이 있습니다.
@@ -41,6 +46,10 @@ macOS 27.2 이상에서 실행 가능합니다.
 
 ### 각종 설정
 
+<p align="center">
+  <img src="./img/setting-ko.png" width="720" alt="한국어 설정 창">
+</p>
+
 `Tsugaru > Settings… (⌘,)` 에서 기종(FM TOWNS / Marty), 메모리, CPU 속도, High-Fidelity CPU(Windows 3.1/95, Linux 등 구동 시 필요), Windows 가속기 카드(`FMT-3631` / `FMT-3632`), CD-ROM/FD/SCSI HDD, 공유 폴더(`TGDRV.COM`), 네트워크 등을 설정할 수 있습니다. 
 **셰이더와 SC-55 설정은 실행 중 즉시 적용**되며, 그 외 설정은 `System > Power Off and Restart…` (`Option+Command+Delete`)로 재시작해야 적용됩니다. 단순 리셋/재부팅으로는 설정 변경이 적용되지 않습니다.
 
@@ -73,6 +82,16 @@ YosAwed 씨의 [MPX68K](https://github.com/YosAwed/MPX68K) 및 NP2kai-MacOS를 �
 `Settings > Game Ports` 에서 게임패드, 마우스 통합 속도, 차분 마우스 모드(`Send Only the Movement`) 등을 설정할 수 있으며, `Settings > Flight Stick` 에서는 Wing Commander / Strike Commander용 비행 조이스틱 → 마우스 변환 및 스로틀 설정을 지원합니다.
 
 에뮬레이터 창 내부를 클릭하면 마우스 캡처가 시작됩니다. 캡처를 해제하거나 다시 전환하려면 `Command+Option+M` (`Devices > Mouse Capture`)을 누르세요.
+
+### 업데이트 내역
+
+#### 2026-12-26 사운드 개선
+
+* FM/PCM/CD-DA 출력을 링 버퍼 방식으로 바꿔 최대 버퍼를 약 80ms에서 50ms로 줄임
+* FM/PCM 파형을 재생 직전에 생성하도록 바꿔 지연을 20ms 줄임
+* VM 스레드의 우선순위를 높여 시스템이 바쁠 때 소리가 끊기는 문제를 수정
+* SC-55 음원을 실제로 MIDI를 연주할 때만 구동해 불필요한 CPU 사용을 줄임
+* 소리 끊김과 VM 멈춤을 콘솔에 기록하는 진단 로그 추가
 
 ### 라이선스
 
@@ -121,6 +140,10 @@ For CD images with audio tracks, `.MDS` or `.CCD` is strongly recommended. (`.CU
 
 ### Settings
 
+<p align="center">
+  <img src="./img/setting-en.png" width="720" alt="Settings window in English">
+</p>
+
 In `Tsugaru > Settings… (⌘,)`, you can configure the machine model (FM TOWNS / Marty), memory, CPU speed, High-Fidelity CPU (required for Windows 3.1/95, Linux, etc.), Windows accelerator card (`FMT-3631` / `FMT-3632`), CD-ROM/FD/SCSI HDD, shared folders (`TGDRV.COM`), network, and more. **Shader and SC-55 settings apply immediately while running**, while other changes apply only after restarting via `System > Power Off and Restart…` (`Option+Command+Delete`). A simple reset or reboot does not apply them.
 
 #### Shaders (GLSlang Shader)
@@ -152,6 +175,16 @@ Under `Settings > Sound`, set `MIDI Cards` to 1 or higher and select the folder 
 Under `Settings > Game Ports`, you can configure gamepads, mouse integration speed, and differential mouse mode (`Send Only the Movement`). Under `Settings > Flight Stick`, you can set up flight stick-to-mouse translation and throttle mapping for Wing Commander and Strike Commander.
 
 Clicking inside the emulator window starts mouse capture. To release or toggle mouse capture, press `Command+Option+M` (`Devices > Mouse Capture`).
+
+### History
+
+#### 2026-12-26 Sound improvements
+
+* Switched FM/PCM/CD-DA output to a ring buffer, reducing the maximum buffer from about 80 ms to 50 ms
+* Reduced latency by 20 ms by generating FM/PCM waves right before playback
+* Raised the VM thread priority to fix sound dropouts when the system is busy
+* Reduced unnecessary CPU usage by running the SC-55 synthesizer only when MIDI is actually played
+* Added diagnostic logs that report sound dropouts and VM stalls to the console
 
 ### License
 
@@ -200,6 +233,10 @@ macOS 27.2 以降で動作します。
 
 ### 各種設定
 
+<p align="center">
+  <img src="./img/setting-jp.png" width="720" alt="日本語の設定ウィンドウ">
+</p>
+
 `Tsugaru > Settings… (⌘,)` から、機種（FM TOWNS / Marty）、メモリ、CPU 速度、High-Fidelity CPU（Windows 3.1/95、Linux などの実行に必要）、Windows アクセラレータカード（`FMT-3631` / `FMT-3632`）、CD-ROM/FD/SCSI HDD、共有フォルダ（`TGDRV.COM`）、ネットワークなどを設定できます。**シェーダーと SC-55 の設定は実行中に即時適用**され、それ以外の設定は `System > Power Off and Restart…`（`Option+Command+Delete`）で再起動すると適用されます。通常のリセット・リブートでは適用されません。
 
 #### シェーダー (GLSlang Shader)
@@ -231,6 +268,16 @@ YosAwed 氏の [MPX68K](https://github.com/YosAwed/MPX68K) および NP2kai-MacO
 `Settings > Game Ports` ではゲームパッド、マウス統合速度、差分マウスモード（`Send Only the Movement`）などを設定でき、`Settings > Flight Stick` では Wing Commander / Strike Commander 向けのフライトスティック→マウス変換やスロットル設定に対応しています。
 
 エミュレータウィンドウ内をクリックするとマウスキャプチャが開始されます。キャプチャを解除・切り替えるには `Command+Option+M`（`Devices > Mouse Capture`）を押してください。
+
+### 更新履歴
+
+#### 2026-12-26 サウンドの改善
+
+* FM/PCM/CD-DA の出力をリングバッファ方式に変更し、最大バッファを約 80ms から 50ms に短縮
+* FM/PCM 波形を再生直前に生成するように変更し、遅延を 20ms 短縮
+* VM スレッドの優先度を上げ、システムが忙しいときに音が途切れる問題を修正
+* 実際に MIDI を演奏するときだけ SC-55 音源を動かし、不要な CPU 使用を削減
+* 音切れと VM の停止をコンソールに記録する診断ログを追加
 
 ### ライセンス
 
